@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>56: Measuring Performance</title>
+</head>
+<body>
+    <h1>Performance Measurement</h1>
+    <p id="result"></p>
+
+    <script>
+        const startTime = performance.now();
+
+        let total = 0;
+        for (let i = 0; i < 1000000; i++) {
+            total += i;
+        }
+
+        const endTime = performance.now();
+        document.getElementById('result').textContent = `Time taken: ${endTime - startTime} milliseconds`;
+    </script>
+</body>
+</html>

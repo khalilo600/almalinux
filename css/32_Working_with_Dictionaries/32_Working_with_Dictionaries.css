@@ -1,0 +1,21 @@
+/* This file demonstrates using CSS Custom Properties (variables) as a form of "dictionary". */
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --font-stack: Arial, sans-serif;
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    font-family: var(--font-stack);
+    padding: 10px;
+}
+
+.button {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+}

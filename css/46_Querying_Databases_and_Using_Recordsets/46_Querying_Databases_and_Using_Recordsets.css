@@ -1,0 +1,28 @@
+/* This file is a placeholder for styling query results. */
+
+.query-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: sans-serif;
+}
+
+.query-results-table th, .query-results-table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.query-results-table th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+.query-results-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.query-results-table tr:hover {
+    background-color: #e9ecef;
+}

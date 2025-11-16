@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>52: Custom Elements with Attributes</title>
+</head>
+<body>
+    <h1>Custom Element Interface</h1>
+    <my-card title="Card Title" description="This is a card component."></my-card>
+
+    <script>
+        class MyCard extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                const title = this.getAttribute('title') || 'Default Title';
+                const description = this.getAttribute('description') || 'Default Description';
+
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .card { border: 1px solid #ccc; padding: 10px; border-radius: 5px; }
+                        h3 { color: blue; }
+                    </style>
+                    <div class="card">
+                        <h3>${title}</h3>
+                        <p>${description}</p>
+                    </div>
+                `;
+            }
+        }
+        customElements.define('my-card', MyCard);
+    </script>
+</body>
+</html>

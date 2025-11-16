@@ -1,0 +1,39 @@
+{% extends "myapp/base.html" %}
+{% load static %}
+
+{% block title %}Security Best Practices{% endblock %}
+
+{% block content %}
+    <h1>Security Best Practices in Django</h1>
+
+    <h2>1. `SECRET_KEY` and `DEBUG`</h2>
+    <p>Ensure `DEBUG = False` and `SECRET_KEY` is managed securely in production.</p>
+    <p>Current `DEBUG` status: <strong>{{ debug_status }}</strong></p>
+    <p>Current `SECRET_KEY` (first 10 chars): <strong>{{ secret_key_snippet }}...</strong></p>
+
+    <h2>2. CSRF Protection</h2>
+    <p>Django's `{% csrf_token %}` protects your forms. Example form:</p>
+    <form method="post" action="{% url 'create_user_example' %}">
+        {% csrf_token %}
+        <p>Username: <input type="text" name="username"></p>
+        <p>Password: <input type="password" name="password"></p>
+        <button type="submit">Create User</button>
+    </form>
+
+    <h2>3. XSS Protection</h2>
+    <p>Django templates escape HTML by default. Visit <a href="{% url 'xss_example' %}?input=<script>alert('XSS!');</script>">this link</a> to see how Django handles potentially malicious input. (The script will not execute due to auto-escaping).</p>
+    <p>If you were to use `{{ user_input|safe }}` in the template, the script *would* execute.</p>
+
+    <h2>4. User Authentication</h2>
+    <p>Django provides built-in authentication. Try creating a user and logging in:</p>
+    <p><a href="{% url 'create_user_example' %}">Create User (POST request needed)</a></p>
+    <p><a href="{% url 'login' %}">Login (using built-in view)</a></p>
+    <p><a href="{% url 'protected_data' %}">Access Protected Data (requires login)</a></p>
+
+    <h2>5. SQL Injection</h2>
+    <p>Django's ORM protects against SQL Injection. Always use the ORM or parameterized queries for raw SQL.</p>
+
+    <p style="margin-top: 30px; font-style: italic;">
+        This page demonstrates security concepts. For actual testing, you would interact with the application.
+    </p>
+{% endblock %}

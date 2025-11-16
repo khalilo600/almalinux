@@ -1,0 +1,35 @@
+/* This file demonstrates styling for a table of contents. */
+
+.table-of-contents {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 20px 0;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.table-of-contents h2 {
+    font-size: 1.4em;
+    color: #333;
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.table-of-contents ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.table-of-contents li {
+    margin-bottom: 8px;
+}
+
+.table-of-contents a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.table-of-contents a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,24 @@
+/* This file demonstrates various CSS units. */
+
+.pixel-size {
+    width: 100px;
+    font-size: 16px;
+}
+
+.em-size {
+    font-size: 1.2em; /* 1.2 times the parent's font-size */
+    padding: 1em;
+}
+
+.rem-size {
+    font-size: 1.5rem; /* 1.5 times the root (html) font-size */
+}
+
+.percentage-width {
+    width: 50%; /* 50% of parent's width */
+}
+
+.viewport-width {
+    width: 80vw; /* 80% of viewport width */
+    height: 50vh; /* 50% of viewport height */
+}

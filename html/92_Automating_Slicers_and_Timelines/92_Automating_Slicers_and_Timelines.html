@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>92: Interactive Filters</title>
+    <style>
+        .filter-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #eee;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .filter-button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: 1px solid #007bff;
+            background-color: white;
+            color: #007bff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .filter-button.active {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Interactive Data Filters</h1>
+    <div class="filter-container">
+        <button class="filter-button active" onclick="filterData('all')">All</button>
+        <button class="filter-button" onclick="filterData('categoryA')">Category A</button>
+        <button class="filter-button" onclick="filterData('categoryB')">Category B</button>
+    </div>
+    <div id="dataDisplay">
+        <p>Displaying all data...</p>
+    </div>
+
+    <script>
+        function filterData(category) {
+            const dataDisplay = document.getElementById('dataDisplay');
+            dataDisplay.textContent = `Displaying data for: ${category}`;
+            // Logic to actually filter data would go here
+            document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* This file demonstrates various CSS selectors. */
+
+/* Element selector */
+p {
+    color: black;
+}
+
+/* Class selector */
+.my-class {
+    font-weight: bold;
+}
+
+/* ID selector */
+#my-id {
+    text-decoration: underline;
+}
+
+/* Universal selector */
+* {
+    box-sizing: border-box;
+}
+
+/* Attribute selector */
+input[type="text"] {
+    border: 1px solid gray;
+}

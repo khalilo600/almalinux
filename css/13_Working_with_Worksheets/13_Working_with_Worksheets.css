@@ -1,0 +1,16 @@
+/* This file demonstrates inline styles and internal stylesheets. */
+
+/* Internal stylesheet (in <style> tag in HTML <head>) */
+/* <style>
+  .internal-style {
+    color: purple;
+  }
+</style> */
+
+/* Inline style (directly in HTML element) */
+/* <p style="color: orange;">This text is orange.</p> */
+
+.internal-style-example {
+    border: 1px dashed gray;
+    padding: 5px;
+}

@@ -1,0 +1,14 @@
+/* This file demonstrates styling for comments or notes. */
+
+.code-comment {
+    color: #6a9955; /* Greenish color for comments */
+    font-style: italic;
+}
+
+.note-box {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 10px;
+    margin: 15px 0;
+    color: #856404;
+}

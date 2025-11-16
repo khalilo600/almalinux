@@ -1,0 +1,19 @@
+/* This file demonstrates styling for timer displays. */
+
+.timer-display {
+    font-family: 'Digital-7', monospace; /* Assuming a digital font is available */
+    font-size: 3em;
+    color: #007bff;
+    background-color: #f0f8ff;
+    border: 2px solid #007bff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 20px;
+}
+
+.timer-status {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-top: 5px;
+}

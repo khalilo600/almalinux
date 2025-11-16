@@ -1,0 +1,22 @@
+/* This file demonstrates CSS Specificity and Inheritance. */
+
+/* Inheritance: color property is inherited by child elements */
+body {
+    color: blue;
+}
+
+p {
+    /* This will be blue due to inheritance */
+}
+
+/* Specificity: ID selector is more specific than class selector */
+#my-element {
+    color: red; /* This will override .my-class */
+}
+
+.my-class {
+    color: green;
+}
+
+/* Inline styles have highest specificity */
+/* <p style="color: purple;">This text is purple</p> */

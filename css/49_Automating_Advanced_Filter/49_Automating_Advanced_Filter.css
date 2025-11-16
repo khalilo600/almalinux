@@ -1,0 +1,18 @@
+/* This file is a placeholder for styling filtered data displays. */
+
+.filtered-results-container {
+    margin-top: 20px;
+    border: 1px solid #007bff;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #e7f3ff;
+}
+
+.filtered-results-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed #a8d8ff;
+}
+
+.filtered-results-item:last-child {
+    border-bottom: none;
+}

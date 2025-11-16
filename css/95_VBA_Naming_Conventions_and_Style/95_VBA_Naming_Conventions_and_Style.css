@@ -1,0 +1,33 @@
+/* This file illustrates CSS naming conventions and style (e.g., BEM). */
+
+/* Block */
+.block-name {
+    /* styles for the block */
+}
+
+/* Element */
+.block-name__element-name {
+    /* styles for the element */
+}
+
+/* Modifier */
+.block-name--modifier-name {
+    /* styles for the modifier */
+}
+
+/* Example */
+.button { /* Block */
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: blue;
+    color: white;
+}
+
+.button--large { /* Modifier */
+    font-size: 1.2em;
+    padding: 15px 30px;
+}
+
+.button__icon { /* Element */
+    margin-right: 5px;
+}

@@ -1,0 +1,14 @@
+/* This file is a placeholder for styling dynamically generated data ranges. */
+
+.dynamic-range-container {
+    border: 1px dashed #28a745;
+    background-color: #d4edda;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.dynamic-range-item {
+    padding: 3px 0;
+    color: #155724;
+}

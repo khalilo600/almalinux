@@ -1,0 +1,23 @@
+/* This file demonstrates styling for different scenarios or themes. */
+
+/* Light Theme */
+body.light-theme {
+    background-color: #ffffff;
+    color: #333;
+}
+
+body.light-theme .card {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+}
+
+/* Dark Theme */
+body.dark-theme {
+    background-color: #343a40;
+    color: #f8f9fa;
+}
+
+body.dark-theme .card {
+    background-color: #495057;
+    border-color: #6c757d;
+}

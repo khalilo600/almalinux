@@ -1,0 +1,10 @@
+import tkinter as tk
+window = tk.Tk()
+window.title("Tkinter Widgets")
+label = tk.Label(window, text="This is a label.")
+label.pack()
+entry = tk.Entry(window)
+entry.pack()
+button = tk.Button(window, text="Click Me!")
+button.pack()
+window.mainloop()

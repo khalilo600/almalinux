@@ -1,0 +1,21 @@
+/* This file demonstrates CSS animations. */
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.animated-element {
+    animation: slideIn 1s ease-out forwards;
+    background-color: lightcoral;
+    padding: 20px;
+    margin: 20px;
+    color: white;
+    text-align: center;
+}

@@ -1,0 +1,18 @@
+/* This file is a placeholder for styling named data ranges. */
+
+.named-range {
+    border: 1px solid #007bff;
+    background-color: #e6f7ff;
+    padding: 5px 10px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: #0056b3;
+}
+
+.named-range.highlight {
+    background-color: #ffc107;
+    border-color: #e0a800;
+    color: #333;
+}

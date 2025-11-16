@@ -1,0 +1,21 @@
+FunctionName,Description,FunctionNameCopy
+BLANK,"Returns a blank value.",BLANK
+COMBINEVALUES,"Combines two or more strings using a specified delimiter.",COMBINEVALUES
+CONCATENATE,"Joins two text strings into one.",CONCATENATE
+CONCATENATEX,"Concatenates the result of an expression evaluated for each row in a table, separated by a specified delimiter.",CONCATENATEX
+EXACT,"Compares two text strings and returns TRUE if they are exactly the same (case-sensitive), otherwise FALSE.",EXACT
+FIND,"Returns the starting position of one text string within another. It is case-sensitive and accent-sensitive.",FIND
+FORMAT,"Converts a value to text according to a specified format.",FORMAT
+LEFT,"Returns a specified number of characters from the beginning (left side) of a text string.",LEFT
+LEN,"Returns the number of characters in a text string.",LEN
+LOWER,"Converts all letters in a text string to lowercase.",LOWER
+MID,"Returns a string of characters from the middle of a text string, given a starting position and length.",MID
+REPLACE,"Replaces part of a text string with a different text string.",REPLACE
+REPT,"Repeats text a given number of times.",REPT
+RIGHT,"Returns a specified number of characters from the end (right side) of a text string.",RIGHT
+SEARCH,"Returns the number of the character at which a specific character or text string is first found. It is not case-sensitive but is accent-sensitive.",SEARCH
+SUBSTITUTE,"Replaces existing text with new text in a text string.",SUBSTITUTE
+TRIM,"Removes all spaces from a text string except for single spaces between words.",TRIM
+UNICHAR,"Returns the Unicode character referenced by a given numeric value.",UNICHAR
+UPPER,"Converts a text string to all uppercase letters.",UPPER
+VALUE,"Converts a text string that represents a number to a number.",VALUE

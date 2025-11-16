@@ -1,0 +1,28 @@
+{% extends "myapp/base.html" %}
+{% load cache %}
+
+{% block title %}Cached Page{% endblock %}
+
+{% block content %}
+    <h1>Caching Examples</h1>
+
+    <h2>Per-View Cache</h2>
+    <p>Visit <a href="{% url 'cached_page' %}">/myapp/cached-page/</a> to see a full page cached view.</p>
+
+    <h2>Low-Level Cache API</h2>
+    <p>Visit <a href="{% url 'low_level_cache' %}">/myapp/low-level-cache/</a> to see data fetched from cache or source.</p>
+
+    <h2>Template Fragment Cache</h2>
+    <div style="border: 1px solid #ccc; padding: 10px; margin-top: 20px;">
+        {% cache 60 sidebar_latest_posts %} {# Cache this fragment for 60 seconds #}
+            <h3>Latest Posts (Cached Fragment)</h3>
+            <p>Generated at: {{ "now"|date:"H:i:s" }}</p>
+            <ul>
+                {% for post in latest_posts %}
+                    <li>{{ post.title }}</li>
+                {% endfor %}
+            </ul>
+        {% endcache %}
+    </div>
+    <p>Refresh this page multiple times to see the "Generated at" time in the fragment change only after 60 seconds.</p>
+{% endblock %}

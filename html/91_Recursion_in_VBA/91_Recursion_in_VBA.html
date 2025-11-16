@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>91: Recursive Structures</title>
+    <style>
+        .tree ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        .tree li {
+            margin-bottom: 5px;
+        }
+        .tree li::before {
+            content: "├── ";
+            color: gray;
+        }
+        .tree li:last-child::before {
+            content: "└── ";
+        }
+    </style>
+</head>
+<body>
+    <h1>Recursive Tree Structure</h1>
+    <div class="tree">
+        <ul>
+            <li>Root
+                <ul>
+                    <li>Child 1
+                        <ul>
+                            <li>Grandchild 1.1</li>
+                            <li>Grandchild 1.2</li>
+                        </ul>
+                    </li>
+                    <li>Child 2</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

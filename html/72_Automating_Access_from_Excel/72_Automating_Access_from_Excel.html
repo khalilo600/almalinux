@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>72: Displaying Database Data</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Customer List</h1>
+    <table id="customerTable">
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th></tr>
+        </thead>
+        <tbody>
+            <!-- Data loaded from a database via backend/API -->
+        </tbody>
+    </table>
+
+    <script>
+        const customers = [
+            { id: 1, name: "Alice", email: "alice@example.com" },
+            { id: 2, name: "Bob", email: "bob@example.com" }
+        ];
+
+        const tableBody = document.querySelector('#customerTable tbody');
+        customers.forEach(customer => {
+            const tr = tableBody.insertRow();
+            tr.insertCell().textContent = customer.id;
+            tr.insertCell().textContent = customer.name;
+            tr.insertCell().textContent = customer.email;
+        });
+    </script>
+</body>
+</html>

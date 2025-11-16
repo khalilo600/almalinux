@@ -1,0 +1,16 @@
+/* This file is a placeholder for styling the output of functions or calculations. */
+
+.function-output {
+    font-family: 'Courier New', monospace;
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 15px 0;
+    color: #333;
+}
+
+.function-output.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #dc3545;
+}

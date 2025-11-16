@@ -1,0 +1,16 @@
+/* This file is a placeholder for styling charts created with JavaScript libraries (e.g., Chart.js). */
+
+.chart-container {
+    width: 80%;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.chart-title {
+    text-align: center;
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 15px;
+}

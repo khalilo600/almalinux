@@ -1,0 +1,25 @@
+/* This file demonstrates using CSS utility classes, similar to a factory pattern for styling. */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.margin-top-10 {
+    margin-top: 10px;
+}
+
+.padding-20 {
+    padding: 20px;
+}
+
+/* Instead of creating a new class for every combination,
+   you combine utility classes to "build" the desired style. */
+/* <div class="text-center margin-top-10 padding-20">...</div> */

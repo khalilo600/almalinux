@@ -1,0 +1,19 @@
+/* This file demonstrates reading XML data using DOMParser. */
+
+.xml-data-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.xml-data-list li {
+    background-color: #e0f2f7;
+    border: 1px solid #a8dadc;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+.xml-data-list li strong {
+    color: #1d3557;
+}

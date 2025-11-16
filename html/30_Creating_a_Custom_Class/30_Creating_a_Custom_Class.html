@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30: HTML Custom Elements</title>
+</head>
+<body>
+    <h1>Custom Element Example</h1>
+    <my-custom-element name="World"></my-custom-element>
+
+    <script>
+        class MyCustomElement extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                const name = this.getAttribute('name') || 'Guest';
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        p { color: blue; }
+                    </style>
+                    <p>Hello, ${name} from a custom element!</p>
+                `;
+            }
+        }
+        customElements.define('my-custom-element', MyCustomElement);
+    </script>
+</body>
+</html>

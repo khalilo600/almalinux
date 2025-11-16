@@ -1,0 +1,19 @@
+/* This file demonstrates CSS functions like calc() and var(). */
+
+/* calc() for dynamic calculations */
+.dynamic-width {
+    width: calc(100% - 20px);
+    margin: 10px;
+}
+
+/* var() for CSS variables */
+:root {
+    --main-color: #3498db;
+    --padding-size: 15px;
+}
+
+.themed-box {
+    background-color: var(--main-color);
+    padding: var(--padding-size);
+    color: white;
+}

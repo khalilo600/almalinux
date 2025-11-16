@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>75: XML Generation UI</title>
+</head>
+<body>
+    <h1>Generate XML</h1>
+    <label for="itemName">Item Name:</label>
+    <input type="text" id="itemName"><br><br>
+    <button onclick="generateXml()">Generate XML</button>
+    <pre id="xmlOutput"></pre>
+
+    <script>
+        function generateXml() {
+            const itemName = document.getElementById('itemName').value;
+            const xmlString = `<data><item>${itemName}</item></data>`;
+            document.getElementById('xmlOutput').textContent = xmlString;
+        }
+    </script>
+</body>
+</html>

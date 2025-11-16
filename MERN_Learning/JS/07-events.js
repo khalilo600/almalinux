@@ -1,0 +1,1 @@
+// The event is handled directly in the HTML file for this example.

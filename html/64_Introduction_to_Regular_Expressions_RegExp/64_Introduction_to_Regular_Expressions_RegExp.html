@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>64: Regular Expressions Display</title>
+</head>
+<body>
+    <h1>Regular Expression Matcher</h1>
+    <p>Text: <span id="targetText">The quick brown fox jumps over the lazy dog.</span></p>
+    <p>Pattern: <input type="text" id="regexPattern" value="fox"></p>
+    <button onclick="findMatch()">Find Match</button>
+    <p id="matchResult"></p>
+
+    <script>
+        function findMatch() {
+            const text = document.getElementById('targetText').textContent;
+            const pattern = document.getElementById('regexPattern').value;
+            const regex = new RegExp(pattern);
+            const result = regex.test(text);
+            document.getElementById('matchResult').textContent = `Match found: ${result}`;
+        }
+    </script>
+</body>
+</html>

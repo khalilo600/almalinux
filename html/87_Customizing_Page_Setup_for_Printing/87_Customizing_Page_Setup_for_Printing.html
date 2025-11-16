@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>87: HTML Print Styles</title>
+    <style>
+        @media print {
+            body {
+                font-family: "Times New Roman", serif;
+                font-size: 12pt;
+                color: black;
+            }
+            .no-print {
+                display: none;
+            }
+            a {
+                text-decoration: none;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Printable Document</h1>
+    <p>This content will be printed.</p>
+    <p class="no-print">This content will not be printed.</p>
+    <a href="https://www.example.com">Example Link</a>
+</body>
+</html>

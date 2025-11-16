@@ -1,0 +1,23 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Homepage - {{ block.super }}{% endblock %}
+
+{% block content %}
+    <h1>{{ greeting_message }}</h1>
+    <p>Hello, {{ user_name }}!</p>
+
+    {% if is_premium %}
+        <p>You are a premium user!</p>
+    {% else %}
+        <p>Consider upgrading to premium.</p>
+    {% endif %}
+
+    <h2>Our Products:</h2>
+    <ul>
+        {% for product in products %}
+            <li>{{ product.name }} - ${{ product.price }}</li>
+        {% empty %}
+            <li>No products available.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,29 @@
+/* This file is a placeholder for styling elements that mimic a code editor or IDE. */
+
+.code-editor-container {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9em;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #333;
+    padding: 10px;
+    overflow: auto;
+    white-space: pre;
+    border-radius: 4px;
+}
+
+.code-line {
+    line-height: 1.5;
+}
+
+.code-keyword {
+    color: #569cd6; /* Blue */
+}
+
+.code-string {
+    color: #ce9178; /* Orange */
+}
+
+.code-comment {
+    color: #6a9955; /* Green */
+}

@@ -1,0 +1,22 @@
+to create and run a basic Laravel project with authentication:
+
+composer create-project --prefer-dist laravel/laravel .
+Creates a new Laravel project.
+
+composer require laravel/breeze --dev
+Installs Breeze for authentication scaffolding.
+
+php artisan breeze:install
+Sets up authentication views and routes.
+
+php artisan migrate
+Runs database migrations.
+
+npm run dev
+Starts the Vite development server for frontend assets.
+
+php artisan serve
+Starts the Laravel development server.
+
+These commands cover the full setup for a new Laravel project with authentication.
+

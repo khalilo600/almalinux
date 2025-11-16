@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>80: Splash Screen</title>
+    <style>
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        #main-content {
+            display: none; /* Hidden by default */
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="splash-screen">Loading Application...</div>
+    <div id="main-content">
+        <h1>Welcome to the Main Application!</h1>
+        <p>This content appears after the splash screen.</p>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash-screen').style.opacity = '0';
+                document.getElementById('splash-screen').addEventListener('transitionend', () => {
+                    document.getElementById('splash-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                });
+            }, 3000); // Show splash screen for 3 seconds
+        });
+    </script>
+</body>
+</html>

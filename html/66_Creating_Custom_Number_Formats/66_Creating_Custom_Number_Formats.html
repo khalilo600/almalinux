@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>66: Custom Number Formats</title>
+</head>
+<body>
+    <h1>Formatted Numbers</h1>
+    <p>Price: <span id="priceDisplay"></span></p>
+    <p>Percentage: <span id="percentageDisplay"></span></p>
+
+    <script>
+        const price = 1234.567;
+        const percentage = 0.75;
+
+        document.getElementById('priceDisplay').textContent = price.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        document.getElementById('percentageDisplay').textContent = percentage.toLocaleString('en-US', { style: 'percent', minimumFractionDigits: 1 });
+    </script>
+</body>
+</html>

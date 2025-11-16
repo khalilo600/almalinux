@@ -1,0 +1,21 @@
+/* This file demonstrates CSS combinators. */
+
+/* Descendant Combinator (space) */
+div p {
+    color: blue; /* All <p> elements inside a <div> */
+}
+
+/* Child Combinator (>) */
+div > p {
+    font-weight: bold; /* Only <p> elements that are direct children of a <div> */
+}
+
+/* Adjacent Sibling Combinator (+) */
+h1 + p {
+    margin-top: 0; /* A <p> element immediately preceded by an <h1> */
+}
+
+/* General Sibling Combinator (~) */
+h1 ~ p {
+    font-style: italic; /* All <p> elements preceded by an <h1> */
+}

@@ -1,0 +1,8 @@
+/* This file is a placeholder for CSS debugging techniques. */
+/* Browser developer tools are essential for debugging CSS. */
+
+/* Example of a temporary debug style */
+.debug-border {
+    border: 2px solid red !important;
+    background-color: rgba(255, 0, 0, 0.1) !important;
+}

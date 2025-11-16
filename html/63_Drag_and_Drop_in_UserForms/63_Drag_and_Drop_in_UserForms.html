@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>63: HTML5 Drag and Drop</title>
+    <style>
+        #draggable {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            color: white;
+            text-align: center;
+            line-height: 100px;
+            cursor: grab;
+            margin: 10px;
+        }
+        #droppable {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed black;
+            margin: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Drag and Drop Example</h1>
+    <div id="draggable" draggable="true">Drag Me!</div>
+    <div id="droppable">Drop Here!</div>
+
+    <script>
+        const draggable = document.getElementById('draggable');
+        const droppable = document.getElementById('droppable');
+
+        draggable.addEventListener('dragstart', (event) => {
+            event.dataTransfer.setData('text/plain', event.target.id);
+        });
+
+        droppable.addEventListener('dragover', (event) => {
+            event.preventDefault(); // Allow drop
+        });
+
+        droppable.addEventListener('drop', (event) => {
+            event.preventDefault();
+            const data = event.dataTransfer.getData('text/plain');
+            event.target.appendChild(document.getElementById(data));
+        });
+    </script>
+</body>
+</html>

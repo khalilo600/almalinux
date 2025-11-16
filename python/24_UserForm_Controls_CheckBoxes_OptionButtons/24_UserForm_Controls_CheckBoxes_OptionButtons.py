@@ -1,0 +1,12 @@
+import tkinter as tk
+window = tk.Tk()
+window.title("Tkinter Widgets")
+check_var = tk.IntVar()
+check = tk.Checkbutton(window, text="Check Me", variable=check_var)
+check.pack()
+radio_var = tk.StringVar()
+radio1 = tk.Radiobutton(window, text="Option A", variable=radio_var, value="A")
+radio1.pack()
+radio2 = tk.Radiobutton(window, text="Option B", variable=radio_var, value="B")
+radio2.pack()
+window.mainloop()

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>51: HTML Custom Events</title>
+</head>
+<body>
+    <h1>Custom Event Example</h1>
+    <button id="myButton">Trigger Custom Event</button>
+    <p id="eventLog"></p>
+
+    <script>
+        const myButton = document.getElementById('myButton');
+        const eventLog = document.getElementById('eventLog');
+
+        myButton.addEventListener('click', () => {
+            const customEvent = new CustomEvent('myCustomEvent', {
+                detail: { message: 'Button was clicked!' }
+            });
+            document.dispatchEvent(customEvent);
+        });
+
+        document.addEventListener('myCustomEvent', (event) => {
+            eventLog.textContent = `Custom event received: ${event.detail.message}`;
+        });
+    </script>
+</body>
+</html>

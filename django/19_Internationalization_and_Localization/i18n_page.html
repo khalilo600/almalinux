@@ -1,0 +1,32 @@
+{% extends "myapp/base.html" %}
+{% load i18n %}
+{% load l10n %}
+
+{% block title %}{% trans "Internationalization Example" %} - {{ block.super }}{% endblock %}
+
+{% block content %}
+    <h1>{% trans "Internationalization and Localization" %}</h1>
+
+    <h2>{{ greeting }}</h2>
+    <p>{{ message }}</p>
+
+    <p>{% trans "Today's date" %}: {{ today|date:"DATE_FORMAT" }}</p>
+    <p>{% trans "Price" %}: {{ price|localize }}</p>
+
+    <h3>{% trans "Change Language" %}</h3>
+    <form action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <select name="language">
+            {% get_current_language as LANGUAGE_CODE %}
+            {% get_available_languages as LANGUAGES %}
+            {% get_language_info_list for LANGUAGES as languages %}
+            {% for language in languages %}
+                <option value="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+                    {{ language.name_local }} ({{ language.code }})
+                </option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="{% trans 'Go' %}">
+    </form>
+{% endblock %}

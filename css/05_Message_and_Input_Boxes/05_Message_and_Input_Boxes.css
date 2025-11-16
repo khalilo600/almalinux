@@ -1,0 +1,10 @@
+/* This file demonstrates the CSS Box Model. */
+
+.content-box {
+    width: 100px;
+    height: 100px;
+    padding: 20px; /* Padding adds space inside the border */
+    border: 5px solid black; /* Border surrounds padding and content */
+    margin: 15px; /* Margin adds space outside the border */
+    background-color: lightblue;
+}

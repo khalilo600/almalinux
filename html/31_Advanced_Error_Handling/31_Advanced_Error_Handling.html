@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>31: HTML5 Form Validation</title>
+    <style>
+        input:invalid {
+            border-color: red;
+        }
+        input:valid {
+            border-color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Form Validation</h1>
+    <form action="#" method="post">
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="age">Age (min 18):</label><br>
+        <input type="number" id="age" name="age" min="18" required><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

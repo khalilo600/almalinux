@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>32: HTML Data Attributes</title>
+</head>
+<body>
+    <h1>Product Information</h1>
+    <div id="product" data-product-id="123" data-product-name="Laptop" data-price="1200.00">
+        <p>Product ID: <span id="displayProductId"></span></p>
+        <p>Product Name: <span id="displayProductName"></span></p>
+        <p>Price: <span id="displayPrice"></span></p>
+    </div>
+
+    <script>
+        const productDiv = document.getElementById('product');
+        document.getElementById('displayProductId').textContent = productDiv.dataset.productId;
+        document.getElementById('displayProductName').textContent = productDiv.dataset.productName;
+        document.getElementById('displayPrice').textContent = productDiv.dataset.price;
+    </script>
+</body>
+</html>

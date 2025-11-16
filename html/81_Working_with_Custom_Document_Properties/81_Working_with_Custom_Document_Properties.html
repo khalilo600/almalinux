@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>81: HTML Data Attributes</title>
+</head>
+<body>
+    <h1>User Profile</h1>
+    <div id="userProfile" data-user-id="101" data-user-role="admin" data-last-login="2025-09-26">
+        <p>User ID: <span id="displayUserId"></span></p>
+        <p>User Role: <span id="displayUserRole"></span></p>
+        <p>Last Login: <span id="displayLastLogin"></span></p>
+    </div>
+
+    <script>
+        const userProfileDiv = document.getElementById('userProfile');
+        document.getElementById('displayUserId').textContent = userProfileDiv.dataset.userId;
+        document.getElementById('displayUserRole').textContent = userProfileDiv.dataset.userRole;
+        document.getElementById('displayLastLogin').textContent = userProfileDiv.dataset.lastLogin;
+    </script>
+</body>
+</html>

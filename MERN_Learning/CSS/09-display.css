@@ -1,0 +1,15 @@
+div {
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  background-color: lightblue;
+  border: 1px solid black;
+}
+
+span {
+  display: block;
+  width: 100px;
+  height: 100px;
+  background-color: lightcoral;
+  border: 1px solid black;
+}

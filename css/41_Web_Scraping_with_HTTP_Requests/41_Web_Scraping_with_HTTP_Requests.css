@@ -1,0 +1,20 @@
+/* This file is a placeholder for styling content fetched from web scraping. */
+
+.scraped-content {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+.scraped-content h2 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.scraped-content p {
+    color: #666;
+    line-height: 1.6;
+}

@@ -1,0 +1,23 @@
+/* This file demonstrates using CSS variables for theming, similar to dependency injection. */
+
+:root {
+    --primary-color: #007bff;
+    --text-color: #333;
+    --background-color: #f8f9fa;
+}
+
+.theme-dark {
+    --primary-color: #6f42c1;
+    --text-color: #f8f9fa;
+    --background-color: #343a40;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+}

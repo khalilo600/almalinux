@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>96: Component Composition</title>
+</head>
+<body>
+    <h1>Component Composition Example</h1>
+    <div id="app"></div>
+
+    <script>
+        // Service component
+        class Logger {
+            log(message) {
+                console.log(`[Logger] ${message}`);
+            }
+        }
+
+        // Client component that depends on Logger
+        class Greeter {
+            constructor(logger) {
+                this.logger = logger;
+            }
+            greet(name) {
+                const message = `Hello, ${name}!`;
+                this.logger.log(message);
+                return message;
+            }
+        }
+
+        // Manual "dependency injection"
+        const loggerInstance = new Logger();
+        const greeterInstance = new Greeter(loggerInstance);
+
+        document.getElementById('app').textContent = greeterInstance.greet('World');
+    </script>
+</body>
+</html>

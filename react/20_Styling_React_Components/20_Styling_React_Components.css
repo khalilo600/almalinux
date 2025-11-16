@@ -1,0 +1,9 @@
+/* 20_Styling_React_Components.css */
+
+.external-css-component {
+    background-color: green;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,22 @@
+/* This file is a placeholder for styling structured data parsed from HTML/XML. */
+
+.xml-data-display, .html-data-display {
+    border: 1px solid #a2d2ff;
+    background-color: #e0f2ff;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.xml-data-display .tag-name {
+    color: #880000;
+    font-weight: bold;
+}
+
+.xml-data-display .attribute {
+    color: #008800;
+}
+
+.xml-data-display .value {
+    color: #000088;
+}

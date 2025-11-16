@@ -1,0 +1,24 @@
+/* This file demonstrates CSS pseudo-elements. */
+
+/* Pseudo-element for content before an element */
+.my-element::before {
+    content: "Start - ";
+    color: green;
+}
+
+/* Pseudo-element for content after an element */
+.my-element::after {
+    content: " - End";
+    color: red;
+}
+
+/* Pseudo-element for the first line of a paragraph */
+p.intro::first-line {
+    font-variant: small-caps;
+}
+
+/* Pseudo-element for the first letter of a paragraph */
+p.intro::first-letter {
+    font-size: 2em;
+    color: #888;
+}

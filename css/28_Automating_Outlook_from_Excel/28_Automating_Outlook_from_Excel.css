@@ -1,0 +1,17 @@
+/* This file is a placeholder for concepts related to styling for email clients. */
+/* Email client CSS support can be very limited and inconsistent. */
+
+.email-body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+.email-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}

@@ -1,0 +1,11 @@
+/* This file represents an external stylesheet. */
+/* It would be linked in an HTML file like this: */
+/* <link rel="stylesheet" href="styles.css"> */
+
+body {
+    background-color: lightgray;
+}
+
+h1 {
+    color: darkblue;
+}

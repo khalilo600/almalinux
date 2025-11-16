@@ -1,0 +1,21 @@
+/* This file is a placeholder for styling elements that represent recursion or nested structures. */
+
+.recursive-item {
+    margin-left: 20px;
+    border-left: 1px dashed #ccc;
+    padding-left: 10px;
+}
+
+.recursive-item.level-1 {
+    font-weight: bold;
+    color: #333;
+}
+
+.recursive-item.level-2 {
+    color: #555;
+}
+
+.recursive-item.level-3 {
+    font-style: italic;
+    color: #777;
+}

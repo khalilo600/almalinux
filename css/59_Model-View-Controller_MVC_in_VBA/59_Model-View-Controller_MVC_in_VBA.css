@@ -1,0 +1,25 @@
+/* This file is a placeholder for styling components within an MVC architecture. */
+
+.mvc-model-display {
+    border: 1px solid #a8dadc;
+    background-color: #f1faee;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+.mvc-view-container {
+    border: 1px solid #457b9d;
+    background-color: #e0f2f7;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+.mvc-controller-actions {
+    border: 1px solid #1d3557;
+    background-color: #d9e2ec;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+}

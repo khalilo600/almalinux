@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>42: Displaying Parsed Data</title>
+</head>
+<body>
+    <h1>Parsed HTML/XML Data</h1>
+    <div id="parsedData">
+        <p>Parsed data will appear here.</p>
+    </div>
+
+    <script>
+        const htmlString = "<html><body><h1>Parsed Title</h1><p>Parsed Paragraph</p></body></html>";
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlString, "text/html");
+
+        document.getElementById('parsedData').innerHTML = `
+            <h2>${doc.querySelector('h1').textContent}</h2>
+            <p>${doc.querySelector('p').textContent}</p>
+        `;
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* This file is a placeholder for styling elements related to system-level interactions. */
+
+.system-message {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.system-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.system-icon.info {
+    background-image: url('info-icon.png'); /* Placeholder for an actual icon */
+}

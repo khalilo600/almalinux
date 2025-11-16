@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>49: Filtered Data Display</title>
+    <style>
+        ul { list-style-type: none; padding: 0; }
+        li { background-color: #f0f0f0; margin-bottom: 5px; padding: 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Filtered Products</h1>
+    <ul id="productList">
+        <!-- Filtered products will be populated by JavaScript -->
+    </ul>
+
+    <script>
+        const products = [
+            { name: "Laptop", price: 1200 },
+            { name: "Mouse", price: 25 },
+            { name: "Keyboard", price: 75 },
+            { name: "Monitor", price: 300 }
+        ];
+
+        const filteredProducts = products.filter(p => p.price > 100);
+        const productList = document.getElementById('productList');
+
+        filteredProducts.forEach(product => {
+            const li = document.createElement('li');
+            li.textContent = `${product.name} ($${product.price})`;
+            productList.appendChild(li);
+        });
+    </script>
+</body>
+</html>

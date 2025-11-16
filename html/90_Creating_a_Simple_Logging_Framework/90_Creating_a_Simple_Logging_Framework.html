@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90: Log Display</title>
+    <style>
+        #logContainer {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+            background-color: #f8f8f8;
+            font-family: monospace;
+        }
+        .log-info { color: blue; }
+        .log-warn { color: orange; }
+        .log-error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Application Log</h1>
+    <div id="logContainer"></div>
+
+    <script>
+        const logContainer = document.getElementById('logContainer');
+
+        function logMessage(type, message) {
+            const logEntry = document.createElement('p');
+            logEntry.classList.add(`log-${type}`);
+            logEntry.textContent = `[${type.toUpperCase()}] ${new Date().toLocaleTimeString()}: ${message}`;
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight; // Scroll to bottom
+        }
+
+        logMessage('info', 'Application started.');
+        logMessage('warn', 'Potential issue detected.');
+        logMessage('error', 'Failed to load resource.');
+    </script>
+</body>
+</html>

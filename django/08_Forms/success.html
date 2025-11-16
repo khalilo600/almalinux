@@ -1,0 +1,15 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Success! - {{ block.super }}{% endblock %}
+
+{% block content %}
+    <h1>Success!</h1>
+    {% if form_type == 'Contact' %}
+        <p>Thank you, {{ name }}, for your message!</p>
+    {% elif form_type == 'Book' %}
+        <p>Book "{{ title }}" added successfully!</p>
+    {% else %}
+        <p>Your form was submitted successfully.</p>
+    {% endif %}
+    <p><a href="/">Go back to homepage</a></p>
+{% endblock %}

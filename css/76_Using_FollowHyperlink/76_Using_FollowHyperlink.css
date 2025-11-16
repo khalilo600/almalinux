@@ -1,0 +1,22 @@
+/* This file demonstrates styling for hyperlinks. */
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #6610f2;
+}
+
+.external-link::after {
+    content: " \2197"; /* Unicode for an arrow pointing top-right */
+    font-size: 0.8em;
+    vertical-align: super;
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>59: HTML as View in MVC</title>
+</head>
+<body>
+    <h1>MVC Example (View)</h1>
+    <p>This HTML page serves as the "View" in an MVC architecture.</p>
+    <div id="dataDisplay"></div>
+
+    <script>
+        // In a real MVC app, a Controller would update this View.
+        // For demonstration, we'll simulate data update.
+        const dataDisplay = document.getElementById('dataDisplay');
+        dataDisplay.textContent = "Data from Model: Initial Data";
+
+        function updateView(newData) {
+            dataDisplay.textContent = `Data from Model: ${newData}`;
+        }
+    </script>
+</body>
+</html>

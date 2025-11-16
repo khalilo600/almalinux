@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>35: Dynamic Tables</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Dynamic Data Table</h1>
+    <table id="dataTable">
+        <thead>
+            <tr><th>Category</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <!-- Data will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+
+    <script>
+        const data = [
+            { category: 'A', value: 10 },
+            { category: 'B', value: 20 },
+            { category: 'A', value: 15 }
+        ];
+
+        const tableBody = document.querySelector('#dataTable tbody');
+        data.forEach(item => {
+            const row = tableBody.insertRow();
+            const cell1 = row.insertCell();
+            const cell2 = row.insertCell();
+            cell1.textContent = item.category;
+            cell2.textContent = item.value;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* This file is a placeholder for styling data fetched from JSON APIs. */
+
+.api-data-container {
+    background-color: #f0f8ff;
+    border: 1px solid #b0e0e6;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.api-data-item {
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #cceeff;
+}
+
+.api-data-item:last-child {
+    border-bottom: none;
+}
+
+.api-data-label {
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.api-data-value {
+    color: #333;
+}

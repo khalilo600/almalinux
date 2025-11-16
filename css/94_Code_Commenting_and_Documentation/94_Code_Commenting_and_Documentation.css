@@ -1,0 +1,23 @@
+/* This file demonstrates styling for code comments and documentation. */
+
+.code-block {
+    background-color: #f8f8f8;
+    border-left: 4px solid #ccc;
+    padding: 10px;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+}
+
+.documentation-section {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #e9ecef;
+    background-color: #fdfdfd;
+    border-radius: 5px;
+}
+
+.documentation-section h3 {
+    color: #007bff;
+    margin-top: 0;
+}

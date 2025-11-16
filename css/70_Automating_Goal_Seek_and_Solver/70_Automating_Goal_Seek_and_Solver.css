@@ -1,0 +1,17 @@
+/* This file is a placeholder for styling optimization results. */
+
+.optimization-result {
+    background-color: #e6ffe6;
+    border: 1px solid #28a745;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #155724;
+}
+
+.optimization-result.failed {
+    background-color: #ffe6e6;
+    border-color: #dc3545;
+    color: #721c24;
+}

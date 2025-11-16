@@ -1,0 +1,16 @@
+/* This file demonstrates print-specific styles. */
+
+@media print {
+    body {
+        font-family: "Times New Roman", serif;
+        font-size: 12pt;
+        color: black;
+    }
+    .no-print {
+        display: none;
+    }
+    a {
+        text-decoration: none;
+        color: black;
+    }
+}

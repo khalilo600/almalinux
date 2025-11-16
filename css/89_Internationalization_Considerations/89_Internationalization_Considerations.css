@@ -1,0 +1,19 @@
+/* This file demonstrates styling considerations for internationalization, e.g., Right-to-Left (RTL) languages. */
+
+/* Default LTR styles */
+body {
+    direction: ltr;
+    text-align: left;
+}
+
+/* RTL specific styles */
+body[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+body[dir="rtl"] .icon-left {
+    float: right;
+    margin-left: 5px;
+    margin-right: 0;
+}

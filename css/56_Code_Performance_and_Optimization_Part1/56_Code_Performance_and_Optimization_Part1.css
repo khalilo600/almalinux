@@ -1,0 +1,22 @@
+/* This file is a placeholder for styling performance indicators. */
+
+.performance-metric {
+    font-family: 'Consolas', monospace;
+    font-size: 0.9em;
+    color: #333;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.performance-metric.good {
+    color: green;
+}
+
+.performance-metric.bad {
+    color: red;
+    font-weight: bold;
+}

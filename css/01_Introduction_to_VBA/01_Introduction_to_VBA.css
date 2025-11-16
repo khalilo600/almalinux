@@ -1,0 +1,17 @@
+/* This is a comment in CSS */
+/* This file provides a brief introduction to CSS. */
+
+/* CSS stands for Cascading Style Sheets. */
+/* It is used to style the look and feel of web pages. */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}

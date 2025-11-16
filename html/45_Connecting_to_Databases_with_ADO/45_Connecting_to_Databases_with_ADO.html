@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>45: Database Connection Status</title>
+    <style>
+        .status-indicator {
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .connected { background-color: lightgreen; color: darkgreen; }
+        .disconnected { background-color: lightcoral; color: darkred; }
+    </style>
+</head>
+<body>
+    <h1>Database Connection</h1>
+    <div id="connectionStatus" class="status-indicator disconnected">
+        Disconnected
+    </div>
+
+    <script>
+        // Simulate connection attempt
+        setTimeout(() => {
+            const statusDiv = document.getElementById('connectionStatus');
+            statusDiv.classList.remove('disconnected');
+            statusDiv.classList.add('connected');
+            statusDiv.textContent = 'Connected';
+        }, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* This file is a placeholder for styling UI elements related to file zipping/unzipping. */
+
+.file-operation-panel {
+    background-color: #e0f7fa;
+    border: 1px solid #80deea;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.file-operation-status {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #00796b;
+}
+
+.file-operation-status.success {
+    color: #28a745;
+}
+
+.file-operation-status.error {
+    color: #dc3545;
+}

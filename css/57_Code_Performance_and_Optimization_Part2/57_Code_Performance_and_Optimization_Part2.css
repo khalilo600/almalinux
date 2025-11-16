@@ -1,0 +1,15 @@
+/* This file is a placeholder for styling elements that are optimized for performance. */
+
+.optimized-element {
+    /* Example: Using hardware-accelerated transforms */
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    /* Example: Using efficient image formats */
+    /* background-image: url('optimized-image.webp'); */
+}
+
+.lazy-loaded-image {
+    min-height: 100px; /* Placeholder height */
+    background-color: #f0f0f0;
+    display: block;
+}

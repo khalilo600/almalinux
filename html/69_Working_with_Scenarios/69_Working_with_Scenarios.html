@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>69: UI Scenarios</title>
+    <style>
+        .mode-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px;
+        }
+        .edit-mode {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+        }
+        .view-mode {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <h1>UI Scenarios</h1>
+    <button onclick="toggleMode()">Toggle Mode</button>
+    <div id="uiContainer" class="mode-container view-mode">
+        <p>This content changes based on the UI mode.</p>
+        <div class="edit-mode-content" style="display: none;">
+            <input type="text" value="Editable Text">
+        </div>
+        <div class="view-mode-content">
+            <p>View Only Text</p>
+        </div>
+    </div>
+
+    <script>
+        let isEditMode = false;
+        function toggleMode() {
+            isEditMode = !isEditMode;
+            const container = document.getElementById('uiContainer');
+            const editContent = container.querySelector('.edit-mode-content');
+            const viewContent = container.querySelector('.view-mode-content');
+
+            if (isEditMode) {
+                container.classList.remove('view-mode');
+                container.classList.add('edit-mode');
+                editContent.style.display = 'block';
+                viewContent.style.display = 'none';
+            } else {
+                container.classList.remove('edit-mode');
+                container.classList.add('view-mode');
+                editContent.style.display = 'none';
+                viewContent.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

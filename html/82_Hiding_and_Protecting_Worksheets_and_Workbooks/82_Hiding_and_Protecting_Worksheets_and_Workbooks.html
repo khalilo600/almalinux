@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>82: HTML Hidden Attribute</title>
+</head>
+<body>
+    <h1>Hidden Content</h1>
+    <p>This paragraph is visible.</p>
+    <p hidden>This paragraph is hidden using the 'hidden' attribute.</p>
+    <button onclick="toggleHidden()">Toggle Hidden Paragraph</button>
+
+    <script>
+        function toggleHidden() {
+            const hiddenParagraph = document.querySelector('p[hidden]');
+            if (hiddenParagraph) {
+                hiddenParagraph.hidden = !hiddenParagraph.hidden;
+            }
+        }
+    </script>
+</body>
+</html>

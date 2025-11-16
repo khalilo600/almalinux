@@ -1,0 +1,562 @@
+# Guide to create a blog with Laravel
+
+This guide contains all the steps, code, and execution logs to create this blog application.
+
+## Step 1: Create a new Laravel project
+
+**Command:**
+```bash
+composer create-project laravel/laravel blog
+```
+
+**Execution output:**
+```
+Creating a "laravel/laravel" project at "./blog"
+Installing laravel/laravel (v10.4.1)
+  - Installing laravel/laravel (v10.4.1): Extracting archive
+Created project in /home/nk/laravelFilament/blog
+> @php -r "file_exists('.env') || copy('.env.example', '.env');"
+Loading composer repositories with package information
+Updating dependencies
+...
+```
+
+## Step 2: Create a Post model and migration
+
+**Command:**
+```bash
+php artisan make:model Post -m
+```
+
+**Execution output:**
+```
+INFO  Model [app/Models/Post.php] created successfully.
+INFO  Migration [database/migrations/2025_10_28_180123_create_posts_table.php] created successfully.
+```
+
+## Step 3: Update the posts table migration
+
+**File:** `database/migrations/2025_10_28_180123_create_posts_table.php`
+
+**Code:**
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('posts', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->text('excerpt');
+            $table->longText('content');
+            $table->timestamp('published_at')->nullable();
+            $table->string('featured_image')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('posts');
+    }
+};
+```
+
+## Step 4: Run the migration
+
+**Command:**
+```bash
+php artisan migrate
+```
+
+**Execution output:**
+```
+INFO  Running migrations.
+2025_10_28_180123_create_posts_table .............................................................. 13.05ms DONE
+```
+
+## Step 5: Update the Post model
+
+**File:** `app/Models/Post.php`
+
+**Code:**
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'title',
+        'slug',
+        'excerpt',
+        'content',
+        'published_at',
+        'featured_image',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
+```
+
+## Step 6: Update the User model
+
+**File:** `app/Models/User.php`
+
+**Code:**
+```php
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+class User extends Authenticatable
+{
+    /** @use HasFactory<\Database\Factories\UserFactory> */
+    use HasFactory, Notifiable;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+}
+```
+
+## Step 7: Create a PostFactory
+
+**Command:**
+```bash
+php artisan make:factory PostFactory
+```
+
+**Execution output:**
+```
+INFO  Factory [database/factories/PostFactory.php] created successfully.
+```
+
+## Step 8: Update the PostFactory
+
+**File:** `database/factories/PostFactory.php`
+
+**Code:**
+```php
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Post>
+ */
+class PostFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'user_id' => \App\Models\User::factory(),
+            'title' => $this->faker->sentence,
+            'slug' => $this->faker->slug,
+            'excerpt' => $this->faker->paragraph,
+            'content' => $this->faker->paragraphs(3, true),
+            'published_at' => $this->faker->dateTimeThisMonth(),
+            'featured_image' => $this->faker->imageUrl(1200, 600),
+        ];
+    }
+}
+```
+
+## Step 9: Update the DatabaseSeeder
+
+**File:** `database/seeders/DatabaseSeeder.php`
+
+**Code:**
+```php
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
+
+        \App\Models\Post::factory(10)->create();
+    }
+}
+```
+
+## Step 10: Run the database seeder
+
+**Command:**
+```bash
+php artisan db:seed
+```
+
+**Execution output:**
+```
+INFO  Seeding database.
+```
+
+## Step 11: Create a PostController
+
+**Command:**
+```bash
+php artisan make:controller PostController
+```
+
+**Execution output:**
+```
+INFO  Controller [app/Http/Controllers/PostController.php] created successfully.
+```
+
+## Step 12: Update the PostController
+
+**File:** `app/Http/Controllers/PostController.php`
+
+**Code:**
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Post;
+use Illuminate\Http\Request;
+
+class PostController extends Controller
+{
+    public function index()
+    {
+        $posts = Post::latest()->paginate(10);
+
+        return view('posts.index', compact('posts'));
+    }
+
+    public function show(Post $post)
+    {
+        return view('posts.show', compact('post'));
+    }
+}
+```
+
+## Step 13: Create the routes
+
+**File:** `routes/web.php`
+
+**Code:**
+```php
+<?php
+
+use App\Http\Controllers\PostController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [PostController::class, 'index'])->name('posts.index');
+Route::resource('posts', PostController::class)->only(['index', 'show']);
+```
+
+## Step 14: Create the views directory
+
+**Command:**
+```bash
+mkdir -p resources/views/posts
+```
+
+## Step 15: Create the index view
+
+**File:** `resources/views/posts/index.blade.php`
+
+**Code:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold mb-8">Blog</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach ($posts as $post)
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    @if ($post->featured_image)
+                        <img src="{{ $post->featured_image }}" alt="{{ $post->title }}" class="w-full h-48 object-cover">
+                    @endif
+                    <div class="p-6">
+                        <h2 class="text-2xl font-bold mb-2"><a href="{{ route('posts.show', $post) }}">{{ $post->title }}</a></h2>
+                        <p class="text-gray-600 mb-4">By {{ $post->user->name }} on {{ $post->published_at->format('M d, Y') }}</p>
+                        <div class="text-gray-700">
+                            {!! $post->excerpt !!}
+                        </div>
+                        <a href="{{ route('posts.show', $post) }}" class="text-blue-500 hover:underline mt-4 inline-block">Read more</a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        <div class="mt-8">
+            {{ $posts->links() }}
+        </div>
+    </div>
+</body>
+</html>
+```
+
+## Step 16: Create the show view
+
+**File:** `resources/views/posts/show.blade.php`
+
+**Code:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $post->title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@tailwindcss/typography@0.5.x/dist/typography.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            @if ($post->featured_image)
+                <img src="{{ $post->featured_image }}" alt="{{ $post->title }}" class="w-full h-96 object-cover">
+            @endif
+            <div class="p-6">
+                <h1 class="text-4xl font-bold mb-4">{{ $post->title }}</h1>
+                <p class="text-gray-600 mb-4">By {{ $post->user->name }} on {{ $post->published_at->format('M d, Y') }}</p>
+                <article class="prose lg:prose-xl">
+                    {!! $post->content !!}
+                </article>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+```
+
+## Step 17: Fix the date format error
+
+The error `Call to a member function format() on string` was happening because the `published_at` attribute was being returned as a string from the database, instead of a Carbon instance.
+
+To fix this, I've updated the `Post` model to cast the `published_at` attribute to a `datetime`.
+
+**File:** `app/Models/Post.php`
+
+**Code added:**
+```php
+    protected $casts = [
+        'published_at' => 'datetime',
+    ];
+```
+
+## Step 18: Add user authentication
+
+To add user authentication, I've used Laravel Breeze.
+
+### 1. Install Laravel Breeze
+
+**Command:**
+```bash
+composer require laravel/breeze --dev
+```
+
+### 2. Install Breeze Scaffolding
+
+**Command:**
+```bash
+php artisan breeze:install blade
+```
+
+### 3. Create `password_reset_tokens` table migration
+
+For some reason, the migration for the `password_reset_tokens` table was missing. I've created it manually.
+
+**Command:**
+```bash
+php artisan make:migration create_password_reset_tokens_table --create=password_reset_tokens
+```
+
+**File:** `database/migrations/2025_10_28_181727_create_password_reset_tokens_table.php`
+
+**Code:**
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('password_reset_tokens');
+    }
+};
+```
+
+### 4. Run migrations
+
+The first time I ran the migration it failed because the table already existed. I've dropped the table and ran the migration again.
+
+**Command to drop the table:**
+```bash
+php artisan tinker --execute="Schema::dropIfExists('password_reset_tokens');"
+```
+
+**Command to run the migrations:**
+```bash
+php artisan migrate
+```
+
+### 5. Add authentication links to views
+
+I've added the authentication links to the `index.blade.php` and `show.blade.php` views.
+
+**File:** `resources/views/posts/index.blade.php`
+
+**Code added:**
+```html
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-4xl font-bold">Blog</h1>
+            <div>
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.closest('form').submit();" class="ml-4 font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log Out</a>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log in</a>
+
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="ml-4 font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Register</a>
+                    @endif
+                @endauth
+            </div>
+        </div>
+```
+
+**File:** `resources/views/posts/show.blade.php`
+
+**Code added:**
+```html
+        <div class="flex justify-between items-center mb-8">
+            <a href="{{ route('posts.index') }}" class="text-blue-500 hover:underline">&larr; Back to all posts</a>
+            <div>
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.closest('form').submit();" class="ml-4 font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log Out</a>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log in</a>
+
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="ml-4 font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Register</a>
+                    @endif
+                @endauth
+            </div>
+        </div>
+```

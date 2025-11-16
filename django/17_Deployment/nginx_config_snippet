@@ -1,0 +1,20 @@
+# /etc/nginx/sites-available/your_project
+
+server {
+    listen 80;
+    server_name yourdomain.com www.yourdomain.com; # Replace with your domain
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location /static/ {
+        alias /path/to/your/project/staticfiles/; # Path to your STATIC_ROOT
+    }
+
+    location /media/ {
+        alias /path/to/your/project/media/; # Path to your MEDIA_ROOT
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/path/to/your/project/your_project.sock; # Path to your Gunicorn socket
+    }
+}

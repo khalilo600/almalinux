@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>97: Dynamic Element Factory</title>
+</head>
+<body>
+    <h1>Dynamic Elements</h1>
+    <button onclick="createElement('paragraph')">Create Paragraph</button>
+    <button onclick="createElement('heading')">Create Heading</button>
+    <div id="elementContainer"></div>
+
+    <script>
+        function createElement(type) {
+            const container = document.getElementById('elementContainer');
+            let element;
+
+            if (type === 'paragraph') {
+                element = document.createElement('p');
+                element.textContent = 'This is a new paragraph.';
+            } else if (type === 'heading') {
+                element = document.createElement('h3');
+                element.textContent = 'This is a new heading.';
+            }
+            if (element) {
+                container.appendChild(element);
+            }
+        }
+    </script>
+</body>
+</html>

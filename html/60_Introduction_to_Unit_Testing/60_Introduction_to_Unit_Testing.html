@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>60: Displaying Test Results</title>
+    <style>
+        .test-result.pass { color: green; font-weight: bold; }
+        .test-result.fail { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Unit Test Results</h1>
+    <div id="testResults"></div>
+
+    <script>
+        function add(a, b) { return a + b; }
+
+        function runTest(name, assertion) {
+            const resultDiv = document.createElement('div');
+            resultDiv.textContent = name + ": ";
+            try {
+                assertion();
+                resultDiv.textContent += "PASS";
+                resultDiv.classList.add('test-result', 'pass');
+            } catch (e) {
+                resultDiv.textContent += `FAIL - ${e.message}`;
+                resultDiv.classList.add('test-result', 'fail');
+            }
+            document.getElementById('testResults').appendChild(resultDiv);
+        }
+
+        runTest("Test Add function", () => {
+            if (add(2, 3) !== 5) {
+                throw new Error("Expected 2 + 3 to be 5");
+            }
+        });
+    </script>
+</body>
+</html>

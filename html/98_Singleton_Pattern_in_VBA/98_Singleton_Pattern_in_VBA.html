@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>98: Singleton Pattern</title>
+</head>
+<body>
+    <h1>Singleton Example</h1>
+    <p id="instance1"></p>
+    <p id="instance2"></p>
+
+    <script>
+        class SingletonCounter {
+            constructor() {
+                if (!SingletonCounter.instance) {
+                    this.count = 0;
+                    SingletonCounter.instance = this;
+                }
+                return SingletonCounter.instance;
+            }
+
+            increment() {
+                this.count++;
+            }
+
+            getCount() {
+                return this.count;
+            }
+        }
+
+        const counter1 = new SingletonCounter();
+        counter1.increment();
+        document.getElementById('instance1').textContent = `Counter 1: ${counter1.getCount()}`;
+
+        const counter2 = new SingletonCounter();
+        counter2.increment();
+        document.getElementById('instance2').textContent = `Counter 2: ${counter2.getCount()}`;
+
+        console.log(`Are counter1 and counter2 the same instance? ${counter1 === counter2}`);
+    </script>
+</body>
+</html>

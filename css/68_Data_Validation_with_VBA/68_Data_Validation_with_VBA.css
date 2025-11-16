@@ -1,0 +1,20 @@
+/* This file demonstrates styling for data validation feedback. */
+
+.validation-summary {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #dc3545;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.validation-summary ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.validation-summary li {
+    margin-bottom: 5px;
+}

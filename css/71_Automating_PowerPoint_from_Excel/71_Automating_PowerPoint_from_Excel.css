@@ -1,0 +1,27 @@
+/* This file demonstrates styling for presentation slides. */
+
+.slide-container {
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.slide-title {
+    font-size: 3em;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.slide-content {
+    font-size: 1.5em;
+    color: #555;
+    text-align: center;
+    max-width: 80%;
+}

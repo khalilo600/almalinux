@@ -1,0 +1,19 @@
+/* This file is a placeholder for styling complex data structures, like tree views or nested lists. */
+
+.tree-view ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.tree-view li {
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.tree-view li.collapsed > ul {
+    display: none;
+}
+
+.tree-view li.expanded > ul {
+    display: block;
+}

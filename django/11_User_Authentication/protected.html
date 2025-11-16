@@ -1,0 +1,10 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Protected Page{% endblock %}
+
+{% block content %}
+    <h1>Protected Page</h1>
+    <p>{{ message }}</p>
+    <p>You are logged in as {{ user.username }}.</p>
+    <p><a href="{% url 'logout' %}">Logout</a></p>
+{% endblock %}

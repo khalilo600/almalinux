@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50: Data Transformation UI</title>
+</head>
+<body>
+    <h1>Data Transformation</h1>
+    <div id="originalData">
+        <h2>Original Data</h2>
+        <pre>[10, 20, 30]</pre>
+    </div>
+    <button onclick="transformData()">Transform</button>
+    <div id="transformedData">
+        <h2>Transformed Data</h2>
+        <pre></pre>
+    </div>
+
+    <script>
+        function transformData() {
+            const original = [10, 20, 30];
+            const transformed = original.map(item => item * 2);
+            document.querySelector('#transformedData pre').textContent = JSON.stringify(transformed);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>57: Optimizing HTML/CSS</title>
+    <style>
+        /* Avoid excessive nesting */
+        .container .wrapper .item { /* Less efficient */ }
+        .item { /* More efficient */ }
+
+        /* Use CSS transforms for animations instead of properties that trigger layout/paint */
+        .animated-box {
+            transform: translateX(0);
+            transition: transform 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <h1>Optimization Tips</h1>
+    <p>This page demonstrates basic HTML/CSS optimization concepts.</p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+OrderID,OrderDate,Region,Product,Units,UnitPrice,TotalSales,CustomerSegment,DiscountApplied
+1001,2024-01-05,East,Laptop,2,1200.00,2400.00,Corporate,No
+1002,2024-01-05,West,Mouse,5,25.00,125.00,Consumer,Yes
+1003,2024-01-06,Central,Keyboard,3,75.00,225.00,Small Business,No
+1004,2024-01-07,East,Monitor,1,300.00,300.00,Corporate,No
+1005,2024-01-08,West,Webcam,4,50.00,200.00,Consumer,Yes
+1006,2024-01-08,Central,Headphones,2,150.00,300.00,Small Business,No
+1007,2024-01-09,East,Laptop,1,1200.00,1200.00,Consumer,No
+1008,2024-01-10,West,Mouse,10,25.00,250.00,Corporate,Yes
+1009,2024-01-11,Central,Keyboard,5,75.00,375.00,Small Business,No
+1010,2024-01-12,East,Monitor,2,300.00,600.00,Consumer,No
+1011,2024-01-13,West,Webcam,3,50.00,150.00,Corporate,No
+1012,2024-01-14,Central,Headphones,1,150.00,150.00,Small Business,No
+1013,2024-01-15,East,Laptop,3,1200.00,3600.00,Consumer,Yes
+1014,2024-01-16,West,Mouse,7,25.00,175.00,Corporate,No
+1015,2024-01-17,Central,Keyboard,2,75.00,150.00,Small Business,No
+1016,2024-01-18,East,Monitor,1,300.00,300.00,Consumer,No
+1017,2024-01-19,West,Webcam,6,50.00,300.00,Corporate,Yes
+1018,2024-01-20,Central,Headphones,4,150.00,600.00,Small Business,No
+1019,2024-01-21,East,Laptop,2,1200.00,2400.00,Consumer,No
+1020,2024-01-22,West,Mouse,8,25.00,200.00,Corporate,No

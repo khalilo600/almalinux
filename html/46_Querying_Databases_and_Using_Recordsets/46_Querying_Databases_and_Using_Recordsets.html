@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>46: Query Results Display</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Query Results</h1>
+    <table id="resultsTable">
+        <thead>
+            <tr><th>ID</th><th>Name</th></tr>
+        </thead>
+        <tbody>
+            <!-- Results will be populated by JavaScript -->
+        </tbody>
+    </table>
+
+    <script>
+        const sampleData = [
+            { id: 1, name: "Alice" },
+            { id: 2, name: "Bob" },
+            { id: 3, name: "Charlie" }
+        ];
+
+        const tableBody = document.querySelector('#resultsTable tbody');
+        sampleData.forEach(row => {
+            const tr = tableBody.insertRow();
+            const td1 = tr.insertCell();
+            const td2 = tr.insertCell();
+            td1.textContent = row.id;
+            td2.textContent = row.name;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* This file demonstrates CSS pseudo-classes and pseudo-elements. */
+
+/* Pseudo-class for links */
+a:hover {
+    color: red;
+}
+
+/* Pseudo-class for form elements */
+input:focus {
+    border-color: blue;
+}
+
+/* Pseudo-element for the first letter of a paragraph */
+p::first-letter {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* Pseudo-element for content before an element */
+h2::before {
+    content: "-> ";
+    color: green;
+}

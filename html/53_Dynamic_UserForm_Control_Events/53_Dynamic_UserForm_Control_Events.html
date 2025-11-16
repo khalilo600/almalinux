@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>53: Dynamic HTML Elements</title>
+</head>
+<body>
+    <h1>Dynamic Buttons</h1>
+    <div id="buttonContainer"></div>
+    <script>
+        const buttonContainer = document.getElementById('buttonContainer');
+        for (let i = 1; i <= 3; i++) {
+            const button = document.createElement('button');
+            button.textContent = `Button ${i}`;
+            button.addEventListener('click', () => {
+                alert(`Button ${i} clicked!`);
+            });
+            buttonContainer.appendChild(button);
+        }
+    </script>
+</body>
+</html>

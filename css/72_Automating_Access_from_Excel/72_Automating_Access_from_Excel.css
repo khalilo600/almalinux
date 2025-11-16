@@ -1,0 +1,28 @@
+/* This file is a placeholder for styling database interaction UI elements. */
+
+.database-form {
+    background-color: #e8f5e9;
+    border: 1px solid #81c784;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+.database-form input[type="text"],
+.database-form textarea {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #a5d6a7;
+    border-radius: 4px;
+}
+
+.database-form button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}

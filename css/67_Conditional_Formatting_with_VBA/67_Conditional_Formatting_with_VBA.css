@@ -1,0 +1,16 @@
+/* This file demonstrates applying conditional logic to data. */
+
+.data-row.positive {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.data-row.negative {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.data-cell.highlight {
+    font-weight: bold;
+    background-color: #fff3cd;
+}

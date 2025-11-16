@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>85: Dynamic Content</title>
+</head>
+<body>
+    <h1>Dynamic List</h1>
+    <ul id="dynamicList"></ul>
+
+    <script>
+        const items = ["Apple", "Banana", "Cherry", "Date"];
+        const dynamicList = document.getElementById('dynamicList');
+
+        items.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            dynamicList.appendChild(li);
+        });
+    </script>
+</body>
+</html>

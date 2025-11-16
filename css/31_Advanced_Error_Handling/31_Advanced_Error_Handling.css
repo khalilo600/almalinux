@@ -1,0 +1,10 @@
+/* This file is a placeholder for concepts related to CSS validation. */
+/* Tools like W3C CSS Validator can help identify errors and warnings in CSS code. */
+
+/* Example of a common CSS error: misspelled property */
+/* backgroud-color: red; */ /* Should be background-color */
+
+/* Example of a valid but potentially problematic declaration */
+.invalid-value {
+    width: -100px; /* Negative values for width are invalid */
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>62: HTML Tabbed Interface</title>
+    <style>
+        .tab-container {
+            width: 400px;
+            border: 1px solid #ccc;
+            font-family: sans-serif;
+        }
+        .tab-buttons button {
+            padding: 10px 15px;
+            cursor: pointer;
+            border: none;
+            background-color: #f1f1f1;
+        }
+        .tab-buttons button.active {
+            background-color: #ccc;
+        }
+        .tab-content {
+            padding: 15px;
+            border-top: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tabbed Interface</h1>
+    <div class="tab-container">
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'Tab1')">Tab 1</button>
+            <button class="tab-button" onclick="openTab(event, 'Tab2')">Tab 2</button>
+        </div>
+
+        <div id="Tab1" class="tab-content" style="display: block;">
+            <h3>Content of Tab 1</h3>
+            <p>This is the first tab's content.</p>
+        </div>
+
+        <div id="Tab2" class="tab-content" style="display: none;">
+            <h3>Content of Tab 2</h3>
+            <p>This is the second tab's content.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

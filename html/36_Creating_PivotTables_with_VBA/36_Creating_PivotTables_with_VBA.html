@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>36: Data Aggregation in HTML</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Aggregated Sales Data</h1>
+    <table id="pivotTable">
+        <thead>
+            <tr><th>Category</th><th>Total Sales</th></tr>
+        </thead>
+        <tbody>
+            <!-- Aggregated data will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+
+    <script>
+        const salesData = [
+            { category: 'Electronics', amount: 100 },
+            { category: 'Clothing', amount: 50 },
+            { category: 'Electronics', amount: 150 },
+            { category: 'Clothing', amount: 75 }
+        ];
+
+        const aggregatedSales = salesData.reduce((acc, item) => {
+            acc[item.category] = (acc[item.category] || 0) + item.amount;
+            return acc;
+        }, {});
+
+        const tableBody = document.querySelector('#pivotTable tbody');
+        for (const category in aggregatedSales) {
+            const row = tableBody.insertRow();
+            const cell1 = row.insertCell();
+            const cell2 = row.insertCell();
+            cell1.textContent = category;
+            cell2.textContent = aggregatedSales[category];
+        }
+    </script>
+</body>
+</html>

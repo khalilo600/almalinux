@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Providers;
+
+use App\Contracts\PaymentGateway;
+use App\Services\StripePaymentGateway;
+use Illuminate\Support\ServiceProvider;
+
+class PaymentServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        $this->app->bind(PaymentGateway::class, StripePaymentGateway::class);
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        //
+    }
+}

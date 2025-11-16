@@ -1,0 +1,51 @@
+ID,OriginalString,StringWithSpaces,MixedCaseString,NumericString,DateString
+1,Apple Pie,  Banana Split  ,oRaNgE jUiCe,12345,2023-01-01
+2,Blueberry Muffin,  Chocolate Chip  ,aPpLe SaUcE,67890,2023-01-02
+3,Cherry Tart,  Donut Hole  ,bLuEbErRy PiE,11223,2023-01-03
+4,Date Bar,  Eclair Puff  ,cHeRrY cAkE,44556,2023-01-04
+5,Elderberry Jam,  Fudge Brownie  ,dAtE sUgAr,77889,2023-01-05
+6,Fig Newton,  Gingerbread Man  ,eLdErBeRrY wInE,99001,2023-01-06
+7,Grape Jelly,  Hot Cross Bun  ,fIg PuDdInG,22334,2023-01-07
+8,Honeydew Melon,  Ice Cream Cone  ,gRaPe FrUiT,55667,2023-01-08
+9,Indian Pudding,  Jelly Roll  ,hOnEy CoMb,88990,2023-01-09
+10,Jicama Salad,  Key Lime Pie  ,iGlOo IcE,11002,2023-01-10
+11,Kiwi Fruit,  Lemon Bar  ,jAcKfRuIt JuIcE,33445,2023-01-11
+12,Lemon Meringue,  Mince Pie  ,kIwI sLiCe,66778,2023-01-12
+13,Mango Sticky Rice,  Nutella Crepe  ,lEmOn DrOp,99887,2023-01-13
+14,Nectarine Slice,  Oatmeal Cookie  ,mAnGo ChUtNeY,22110,2023-01-14
+15,Orange Marmalade,  Pecan Pie  ,nEcTaRiNe BlOsSoM,55443,2023-01-15
+16,Papaya Smoothie,  Quince Paste  ,oRaNgE bLoSsOm,88776,2023-01-16
+17,Quince Jelly,  Raspberry Tart  ,pApAyA sEeD,11998,2023-01-17
+18,Raspberry Coulis,  Scone with Jam  ,qUiNcE jAm,44221,2023-01-18
+19,Strawberry Shortcake,  Tiramisu Cake  ,rAsPbErRy LeMoNaDe,77554,2023-01-19
+20,Tangerine Sorbet,  Upside Down Cake  ,sTrAwBeRrY fIeLd,11887,2023-01-20
+21,Ugli Fruit,  Vanilla Bean  ,tAnGeRiNe DrOp,33110,2023-01-21
+22,Vanilla Pudding,  Waffle Cone  ,uGlI fRuIt JuIcE,66443,2023-01-22
+23,Watermelon Slice,  Xylitol Gum  ,vAnIlLa BeAn,99776,2023-01-23
+24,Xigua Melon,  Yogurt Parfait  ,wAtErMeLoN sUgAr,22009,2023-01-24
+25,Yellow Plum,  Zucchini Bread  ,xIgUa MeLoN,55332,2023-01-25
+26,Zucchini Muffin,  Almond Biscotti  ,yElLoW pLuM,88665,2023-01-26
+27,Apricot Danish,  Blueberry Scone  ,zUcChInI fLoWeR,11990,2023-01-27
+28,Blackberry Cobbler,  Caramel Apple  ,aPrIcOt JaM,44223,2023-01-28
+29,Cranberry Sauce,  Doughnut Glaze  ,bLaCkBeRrY pIe,77556,2023-01-29
+30,Durian Fruit,  Egg Custard  ,cRaNbErRy JuIcE,11889,2023-01-30
+31,Eggplant Parmesan,  French Toast  ,dUrIaN sEeD,33112,2023-01-31
+32,Fennel Bulb,  Grapefruit Segment  ,eGgPlAnT cUrRy,66445,2023-02-01
+33,Guava Paste,  Hazelnut Praline  ,fEnNeL sEeD,99778,2023-02-02
+34,Huckleberry Pie,  Irish Cream  ,gUaVa JeLlY,22011,2023-02-03
+35,Imbe Fruit,  Jasmine Tea  ,hUcKlEbErRy JaM,55334,2023-02-04
+36,Jujube Candy,  Kaffir Lime  ,iMbE fRuIt JuIcE,88667,2023-02-05
+37,Kumquat Marmalade,  Lavender Honey  ,jUjUbE bErRy,11992,2023-02-06
+38,Lingonberry Jam,  Maple Syrup  ,kUmQuAt SkIn,44225,2023-02-07
+39,Mirabelle Plum,  Nashi Pear  ,lInGoNbErRy SaUcE,77558,2023-02-08
+40,Nance Fruit,  Oolong Tea  ,mIrAbElLe JaM,11891,2023-02-09
+41,Olive Tapenade,  Pistachio Nut  ,nAnCe FrUiT JuIcE,33114,2023-02-10
+42,Persimmon Pudding,  Quinoa Salad  ,oLiVe OiL,66447,2023-02-11
+43,Quandong Jam,  Rambutan Fruit  ,pErSiMmOn PuDdInG,99780,2023-02-12
+44,Rhubarb Crumble,  Saffron Spice  ,qUaNdOnG sEeD,22013,2023-02-13
+45,Salak Fruit,  Tamarind Paste  ,rHuBaRb PiE,55336,2023-02-14
+46,Tamarillo Fruit,  Ube Halaya  ,sAlAk FrUiT SkIn,88669,2023-02-15
+47,Ugni Berry,  Vanilla Extract  ,tAmArIlLo JuIcE,11994,2023-02-16
+48,Velvet Apple,  Water Chestnut  ,uGnI bErRy JaM,44227,2023-02-17
+49,White Sapote,  Xanthan Gum  ,vElVeT aPpLe SkIn,77560,2023-02-18
+50,Ximenia Fruit,  Yuzu Citrus  ,wHiTe SaPoTe SeEd,11893,2023-02-19

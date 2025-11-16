@@ -1,0 +1,15 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}{{ book.title }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+    <h1>{{ book.title }}</h1>
+    <p><strong>Publisher:</strong> {{ book.publisher.name }}</p>
+    <p><strong>Authors:</strong>
+        {% for author in book.authors.all %}
+            {{ author.first_name }} {{ author.last_name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+    <p><strong>Publication Date:</strong> {{ book.publication_date }}</p>
+    <p><a href="{% url 'book_list_cbv' %}">Back to Book List</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+/* This file demonstrates common CSS properties and their values. */
+
+.box {
+    width: 100px; /* width property with pixel value */
+    height: 100px; /* height property with pixel value */
+    background-color: #ff0000; /* background-color property with hex value */
+    margin: 10px auto; /* margin property with multiple values */
+    border: 2px solid green; /* border property with multiple values */
+    font-size: 16px; /* font-size property with pixel value */
+    text-align: center; /* text-align property with keyword value */
+    line-height: 100px; /* line-height property with pixel value */
+    color: white; /* color property with keyword value */
+}

@@ -1,0 +1,21 @@
+/* This file demonstrates print-specific CSS for page setup. */
+
+@page {
+    size: A4 portrait; /* Set page size and orientation */
+    margin: 2cm; /* Set margins */
+    @top-center {
+        content: "My Document Header";
+    }
+    @bottom-center {
+        content: counter(page);
+    }
+}
+
+body {
+    font-size: 12pt;
+    line-height: 1.5;
+}
+
+h1 {
+    page-break-before: always; /* Start new page before each H1 */
+}
